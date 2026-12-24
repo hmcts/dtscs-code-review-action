@@ -25,6 +25,11 @@ Run `git diff --no-ext-diff --no-textconv MERGE_BASE HEAD --` with the supplied
 commit IDs. Use `git show REVISION:path` and `git grep` at the relevant commit
 to read surrounding source and tests.
 
+When a change alters the observable behavior of shared code, trace each affected
+usage pattern to where that behavior is relied on. Include indirect callers
+reached through framework registration or adapters, and check whether the change
+affects downstream decisions, error handling, or recovery.
+
 For each dependency version change with an upstream diff supplied below, read
 that diff and trace changed APIs and behaviour through the repository’s imports,
 callers, and tests. Anchor actionable compatibility findings to the corresponding
